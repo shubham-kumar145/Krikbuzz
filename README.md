@@ -763,7 +763,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   Q[Question] --> F[facts.ts<br/>counts every fact from saved balls<br/>e.g. leader.runs.count = 45]
-  F --> L[LLM writes a sentence with places<br/>'Top scorer is {{leader.runs.name}} with {{leader.runs.count}}']
+  F --> L["LLM writes a sentence with places<br/>Top scorer is #123;#123;leader.runs.name#125;#125;<br/>with #123;#123;leader.runs.count#125;#125;"]
   L --> G{guard.ts}
   G -- "digit, number word, name,<br/>or unknown fact" --> R[Thrown away:<br/>clear refusal or code answer]
   G -- clean --> V[Code fills in the real values]
