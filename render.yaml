@@ -1,0 +1,21 @@
+# Render blueprint. Render asks for the values marked "sync: false" when you create the service.
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    region: singapore
+    plan: starter          # the free plan sleeps when nobody visits, and then the demo match stops
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: '22' }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: DATA_KEY, generateValue: true }
+      - { key: MONGO_URL, sync: false }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+      - { key: CONTACT_EMAIL, sync: false }
+      - { key: LLM_API_KEY, sync: false }
+      - { key: LLM2_API_KEY, sync: false }

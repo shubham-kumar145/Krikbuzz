@@ -1,0 +1,54 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time cricket match centre with a 3D stadium, predictions, chat and grounded AI",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,yellow \"tsx watch --env-file-if-exists=.env server/src/index.ts\" \"vite web\"",
+    "build": "tsc --noEmit && vite build web",
+    "start": "tsx --env-file-if-exists=.env server/src/index.ts",
+    "setup": "node scripts/setup-env.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test server/test/unit.test.ts",
+    "test:contract": "tsx --env-file-if-exists=.env --test server/test/contract.test.ts",
+    "load": "tsx scripts/load-test.ts"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^8.0.0",
+    "tsx": "^4.23.16",
+    "web-push": "^4.0.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/hind": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
