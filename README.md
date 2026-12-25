@@ -194,6 +194,7 @@
 - ☁️ [Deployment](#deploy)
 - 📈 [Scaling to many fans](#scaling)
 - 🧭 [Known limits and next steps](#limits)
+- 👨‍💻 [About the developer](#author)
 
 </td>
   </tr>
@@ -429,18 +430,27 @@ flowchart LR
 ### 🔌 4.3 Server start-up order
 
 ```mermaid
-flowchart TD
-  A[Read .env and config] --> B[Set DNS servers if DNS_SERVERS is set]
-  B --> C[Connect MongoDB, create indexes]
-  C --> D[Connect Redis bus, or use memory bus]
-  D --> E[Create admin user]
-  E --> F[Start push sender, VAPID keys]
-  F --> G[Create the demo match if missing]
-  G --> H[One-time team rename migration]
-  H --> I[Delete chat of matches that are not live]
-  I --> J[Create league seasons if missing]
-  J --> K[Start season clock and demo runner]
-  K --> L[Listen on PORT: HTTP + WebSocket]
+flowchart TB
+  subgraph P1["⚙️ 1 · Connect"]
+    direction LR
+    A["📄 Read .env<br/>and config"] --> B["🌐 Set DNS servers<br/>(if DNS_SERVERS)"] --> C["🗄️ Connect MongoDB<br/>create indexes"] --> D["📡 Redis bus<br/>or memory bus"]
+  end
+  subgraph P2["🧱 2 · Prepare data"]
+    direction LR
+    E["👤 Create<br/>admin user"] --> F["🔔 Push sender<br/>VAPID keys"] --> G["🏏 Demo match<br/>if missing"] --> H["🔁 One-time team<br/>rename migration"]
+  end
+  subgraph P3["🚀 3 · Go live"]
+    direction LR
+    I["🧹 Delete chat of<br/>matches not live"] --> J["🏆 Create league<br/>seasons if missing"] --> K["⏱️ Season clock<br/>+ demo runner"] --> L["✅ Listen on PORT<br/>HTTP + WebSocket"]
+  end
+  P1 ==> P2 ==> P3
+
+  classDef s1 fill:#e8f3eb,stroke:#11884a,color:#10301f
+  classDef s2 fill:#fff4e5,stroke:#e8590c,color:#3d2300
+  classDef s3 fill:#e7f0ff,stroke:#1f6feb,color:#0b2547
+  class A,B,C,D s1
+  class E,F,G,H s2
+  class I,J,K,L s3
 ```
 
 <p align="right"><a href="#top">⬆️ Back to top</a></p>
@@ -1220,6 +1230,39 @@ The image is built in two stages: build and prune dev packages, then a small `no
 - No email verification or password reset yet.
 - The AI limit counter is in memory on each server, so it resets after a restart.
 - The demo match is simulated; a real data feed could replace the runner without changing the delivery, website or play-along parts.
+
+<p align="right"><a href="#top">⬆️ Back to top</a></p>
+
+---
+
+<a id="author"></a>
+
+## 👨‍💻 About the developer
+
+<div align="center">
+
+<a href="https://github.com/shubham-kumar145"><img src="https://github.com/shubham-kumar145.png?size=200" width="130" alt="Shubham Kumar" style="border-radius:50%" /></a>
+
+### Shubham Kumar
+
+<sub>🧑‍💻 Full-stack developer &nbsp;•&nbsp; 🏏 Cricket fan &nbsp;•&nbsp; 🎓 Final-year project: <b>Krikbuzz Live</b></sub>
+
+<br/><br/>
+
+<a href="https://github.com/shubham-kumar145"><img src="https://img.shields.io/badge/GitHub-shubham--kumar145-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <td align="center">🛠️<br/><b>Built</b><br/><sub>Server, website, 3D stadium,<br/>simulator and AI guard</sub></td>
+    <td align="center">🧰<br/><b>Stack</b><br/><sub>TypeScript · React · Node.js<br/>MongoDB · Redis · three.js</sub></td>
+    <td align="center">💬<br/><b>Say hello</b><br/><sub>Open an issue or<br/>message me on LinkedIn</sub></td>
+  </tr>
+</table>
+
+</div>
 
 <p align="right"><a href="#top">⬆️ Back to top</a></p>
 
