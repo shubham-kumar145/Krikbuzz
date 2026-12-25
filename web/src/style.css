@@ -95,3 +95,5 @@ th abbr[title] { text-decoration: none; cursor: help; }
 :root[data-theme='dark'] :is(.border-amber-200, .border-amber-300) { border-color: #6b5313; }
 :root[data-theme='dark'] :is(.text-amber-800, .text-amber-900, .text-amber-700) { color: #ffd77a; }
 :root[data-theme='dark'] .ring-amber-200 { --tw-ring-color: #6b5313; }
+/* Phones: nothing may push the page wider than the screen (wide tables scroll inside their own box) */
+html { overflow-x: clip; }

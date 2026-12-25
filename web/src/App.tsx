@@ -33,11 +33,11 @@ export function App() {
   return (
     <div className="min-h-dvh flex flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:top-2 focus:left-2 btn btn-main">Skip to the page</a>
-      <header className="band sticky top-0 z-30 shadow-[0_2px_12px_-4px_rgb(7_70_42/.45)]"><div className="max-w-[88rem] mx-auto px-4 h-15 flex items-center gap-7">
-        <A href="/" className="flex items-center gap-2.5 font-board font-extrabold text-[1.65rem] leading-none"><img src="/icon.svg" alt="" className="size-8 rounded ring-2 ring-white/40" />Krikbuzz Live</A>
+      <header className="band sticky top-0 z-30 shadow-[0_2px_12px_-4px_rgb(7_70_42/.45)]"><div className="max-w-[88rem] mx-auto px-3 sm:px-4 h-15 flex items-center gap-2 sm:gap-7 min-w-0">
+        <A href="/" className="flex items-center gap-2 sm:gap-2.5 font-board font-extrabold text-[1.4rem] sm:text-[1.65rem] leading-none whitespace-nowrap shrink-0"><img src="/icon.svg" alt="" className="size-7 sm:size-8 rounded ring-2 ring-white/40" /><span>Krikbuzz<span className="max-[359px]:hidden"> Live</span></span></A>
         {wide && <nav aria-label="Main" className="flex gap-1">{NAV.map(([h, t]) => <A key={h} href={h} aria-current={on(h) ? 'page' : undefined} className={`px-3.5 min-h-10 inline-flex items-center rounded-full font-semibold ${on(h) ? 'bg-white text-deep' : 'text-white/85 hover:bg-white/12 hover:text-white'}`}>{t}</A>)}</nav>}
         <ThemeSwitch />
-        <div>{user ? <A href="/account" className="btn !bg-white/12 hover:!bg-white/20 !text-white ring-1 ring-white/30"><Icon name="me" /><span className="max-w-36 truncate">{user.name}</span></A> : <button type="button" className="btn !bg-white !text-deep hover:!bg-white/90" onClick={() => ask()}>Log in</button>}</div>
+        <div className="shrink-0">{user ? <A href="/account" aria-label={`Your account: ${user.name}`} className="btn max-sm:!px-2.5 !bg-white/12 hover:!bg-white/20 !text-white ring-1 ring-white/30"><Icon name="me" /><span className="max-w-36 truncate max-sm:hidden">{user.name}</span></A> : <button type="button" className="btn max-sm:!px-3 !bg-white !text-deep hover:!bg-white/90 whitespace-nowrap" onClick={() => ask()}>Log in</button>}</div>
       </div></header>
       <main id="main" tabIndex={-1} className="grow w-full max-w-[88rem] mx-auto px-3 sm:px-4 py-4 sm:py-6 !outline-none"><Suspense fallback={<div className="panel"><Loading /></div>}><Page path={path} /></Suspense></main>
       <footer className="border-t border-edge mt-10 pb-24 md:pb-8 bg-white/70"><div className="max-w-[88rem] mx-auto px-4 pt-7 grid gap-6 md:grid-cols-[1.4fr_1fr_1fr]">

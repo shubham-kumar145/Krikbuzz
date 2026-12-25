@@ -4,8 +4,8 @@ import type { Ball, MatchInfo } from '../../../shared/types.ts';
 import { Flag } from '../ui/art.tsx';
 import { ballWords, Chip, PlayerLink, Plates } from '../ui/ui.tsx';
 
-const TH = 'py-1.5 px-2 text-right font-semibold text-[0.8rem] uppercase tracking-wide text-soft';
-const TD = 'py-2 px-2 text-right num';
+const TH = 'py-1.5 px-1.5 sm:px-2 text-right font-semibold text-[0.8rem] uppercase tracking-wide text-soft';
+const TD = 'py-2 px-1.5 sm:px-2 text-right num';
 
 /** The scoreboard. It is the first thing on the page, and every number comes from the saved balls. */
 export function Board({ match, card, balls }: { match: MatchInfo; card: Card; balls: Ball[] }) {
@@ -49,18 +49,18 @@ export function Board({ match, card, balls }: { match: MatchInfo; card: Card; ba
       </div>
 
       <div className="grid md:grid-cols-2 md:divide-x divide-edge">
-        <table className="w-full text-[0.97rem]"><caption className="sr-only">Batters at the crease</caption>
+        <div className="overflow-x-auto min-w-0"><table className="w-full text-[0.97rem]"><caption className="sr-only">Batters at the crease</caption>
           <thead className="bg-plate"><tr><th scope="col" className={`${TH} !text-left pl-4`}>Batter</th><th scope="col" className={TH}><abbr title="Runs">R</abbr></th><th scope="col" className={TH}><abbr title="Balls">B</abbr></th><th scope="col" className={TH}>4s</th><th scope="col" className={TH}>6s</th><th scope="col" className={`${TH} pr-4`}><abbr title="Strike rate">SR</abbr></th></tr></thead>
           <tbody>{pair.map((x, i) => x && <tr key={x.id} className="border-t border-edge/70">
-            <td className="py-2 pl-4 pr-2"><span className="flex items-center gap-2"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${i ? 'bg-transparent' : 'bg-leaf'}`} /><PlayerLink id={x.id} tag className={i ? '' : 'font-semibold'} />{!i && <span className="sr-only">on strike</span>}</span></td>
+            <td className="py-2 pl-3 sm:pl-4 pr-1.5 sm:pr-2"><span className="flex items-center gap-1.5 sm:gap-2"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${i ? 'bg-transparent' : 'bg-leaf'}`} /><PlayerLink id={x.id} tag className={i ? '' : 'font-semibold'} />{!i && <span className="sr-only">on strike</span>}</span></td>
             <td className={TD}><b className="font-board text-xl leading-none">{x.runs}</b></td><td className={TD}>{x.balls}</td><td className={TD}>{x.fours}</td><td className={TD}>{x.sixes}</td><td className={`${TD} pr-4`}>{x.balls ? strikeRate(x.runs, x.balls).toFixed(1) : '-'}</td></tr>)}</tbody>
-        </table>
-        <table className="w-full text-[0.97rem] max-md:border-t border-edge"><caption className="sr-only">Bowlers</caption>
+        </table></div>
+        <div className="overflow-x-auto min-w-0 max-md:border-t border-edge"><table className="w-full text-[0.97rem]"><caption className="sr-only">Bowlers</caption>
           <thead className="bg-plate"><tr><th scope="col" className={`${TH} !text-left pl-4`}>Bowler</th><th scope="col" className={TH}><abbr title="Overs">O</abbr></th><th scope="col" className={TH}><abbr title="Maidens">M</abbr></th><th scope="col" className={TH}><abbr title="Runs">R</abbr></th><th scope="col" className={TH}><abbr title="Wickets">W</abbr></th><th scope="col" className={`${TH} pr-4`}><abbr title="Economy">Econ</abbr></th></tr></thead>
           <tbody>{[bowl, prev].map((x, i) => x && <tr key={x.id} className="border-t border-edge/70">
-            <td className="py-2 pl-4 pr-2"><span className="flex items-center gap-2"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${i ? 'bg-transparent' : 'bg-ball'}`} /><PlayerLink id={x.id} tag className={i ? '' : 'font-semibold'} />{!i && <span className="sr-only">bowling now</span>}</span></td>
+            <td className="py-2 pl-3 sm:pl-4 pr-1.5 sm:pr-2"><span className="flex items-center gap-1.5 sm:gap-2"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${i ? 'bg-transparent' : 'bg-ball'}`} /><PlayerLink id={x.id} tag className={i ? '' : 'font-semibold'} />{!i && <span className="sr-only">bowling now</span>}</span></td>
             <td className={TD}>{overs(x.legal)}</td><td className={TD}>{x.maidens}</td><td className={TD}>{x.runs}</td><td className={TD}><b className="font-board text-xl leading-none">{x.wickets}</b></td><td className={`${TD} pr-4`}>{x.legal ? runRate(x.runs, x.legal).toFixed(2) : '-'}</td></tr>)}</tbody>
-        </table>
+        </table></div>
       </div>
 
       <div className="border-t border-edge px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-4 gap-y-2">

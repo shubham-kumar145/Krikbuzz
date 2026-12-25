@@ -8,7 +8,7 @@ import type { Ball } from '../../shared/types.ts';
 
 interface Fan { ws: WebSocket; sent: number; ready: boolean; alive: boolean; cheers: number; reacts: number }
 interface Saved { seq: number; text: string }
-interface Room { id: string; fans: Set<Fan>; recent: Saved[]; last: number; queue: Promise<void>; cheers: number; heard: number; reacts: number[] }
+interface Room { id: string; fans: Set<Fan>; recent: Saved[]; last: number; queue: Promise<void>; cheers: number; heard: number; reacts: number[]; match?: string }
 export const REACTIONS = 6;              // the emoji list is on the website; the server only counts by position
 
 const KEEP = 600;                       // recent balls kept in memory, so most reconnects need no database read
@@ -95,6 +95,7 @@ async function join(ws: WebSocket, id: string, since: number | null) {
     for (const b of r.recent) if (b.seq > fan.sent) { send(fan, b.text); fan.sent = b.seq; }
   }
   fan.ready = true;                     // no "await" since the last send, so no ball can slip in between
+  if (r.match) send(fan, r.match);      // the latest match state, in case it changed (say, the result) while this fan was catching up
 }
 
 type Crowd = { fans: number; cheers: number; reacts?: number[] };
@@ -137,6 +138,7 @@ export function startHub(server: Server) {
       if (s) s.text = JSON.stringify({ ...JSON.parse(s.text), line: l.line });
     }
     const text = JSON.stringify(msg);
+    if (msg.type === 'match') r.match = text;
     for (const f of r.fans) if (f.ready) send(f, text);
   });
   listen('crowd', (c) => {
