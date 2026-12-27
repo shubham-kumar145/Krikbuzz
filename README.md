@@ -41,7 +41,7 @@
 **Krikbuzz Live** is a real-time cricket match centre. A simulated T20 match is **always live**. Every ball reaches every fan at the same moment over **WebSockets**, a **3D stadium** plays each delivery with TV-style cameras and celebrations, and fans can **predict the next over, vote, chat and ask questions** about the match. AI answers are checked against the real ball data, so **no number is ever made up**.
 
 <p align="center">
-  🔗 <b>Live app:</b> <i>[add your link here](https://krikbuzz-xbhj.onrender.com/)</i> &nbsp;&nbsp;•&nbsp;&nbsp; 🎬 <b>Demo video:</b> <i>add your link here</i> &nbsp;&nbsp;•&nbsp;&nbsp; 👨‍💻 <b>Built by:</b> Shubham Kumar
+  🔗 <b>Live app:</b> <i>https://krikbuzz-xbhj.onrender.com/</i> &nbsp;&nbsp;•&nbsp;&nbsp; 🎬 <b>Demo video:</b> <i>add your link here</i> &nbsp;&nbsp;•&nbsp;&nbsp; 👨‍💻 <b>Built by:</b> Shubham Kumar
 </p>
 
 > [!NOTE]
