@@ -9,7 +9,7 @@
 <br/>
 
 <a href="#"><img src="https://img.shields.io/badge/%F0%9F%94%B4%20LIVE%20APP-WATCH%20NOW-1aa35d?style=for-the-badge&labelColor=0a5c33" alt="Live app" /></a>
-<a href="#"><img src="https://img.shields.io/badge/DEMO%20VIDEO-COMING%20SOON-d63a31?style=for-the-badge&logo=youtube&logoColor=white&labelColor=7a1712" alt="Demo video" /></a>
+<a href="#demo-video"><img src="https://img.shields.io/badge/DEMO%20VIDEO-COMING%20SOON-d63a31?style=for-the-badge&logo=youtube&logoColor=white&labelColor=7a1712" alt="Demo video" /></a>
 <a href="https://github.com/shubham-kumar145/Krikbuzz"><img src="https://img.shields.io/badge/GITHUB-SHUBHAM%20KUMAR-24292f?style=for-the-badge&logo=github&logoColor=white&labelColor=000000" alt="GitHub: Shubham Kumar" /></a>
 
 <br/><br/>
@@ -41,7 +41,7 @@
 **Krikbuzz Live** is a real-time cricket match centre. A simulated T20 match is **always live**. Every ball reaches every fan at the same moment over **WebSockets**, a **3D stadium** plays each delivery with TV-style cameras and celebrations, and fans can **predict the next over, vote, chat and ask questions** about the match. AI answers are checked against the real ball data, so **no number is ever made up**.
 
 <p align="center">
-  🔗 <b>Live app:</b> <i>https://krikbuzz-xbhj.onrender.com/</i> &nbsp;&nbsp;•&nbsp;&nbsp; 🎬 <b>Demo video:</b> <i>add your link here</i> &nbsp;&nbsp;•&nbsp;&nbsp; 👨‍💻 <b>Built by:</b> Shubham Kumar
+  🔗 <b>Live app:</b> <i>https://krikbuzz-xbhj.onrender.com/</i> &nbsp;&nbsp;•&nbsp;&nbsp; 🎬 <b>Demo video:</b> <a href="#demo-video">watch below</a> &nbsp;&nbsp;•&nbsp;&nbsp; 👨‍💻 <b>Built by:</b> Shubham Kumar
 </p>
 
 > [!NOTE]
@@ -61,6 +61,43 @@
     <td align="center" width="16%"><h2>🌐<br/>3</h2><sub>languages</sub></td>
   </tr>
 </table>
+
+<br/>
+
+<a id="demo-video"></a>
+
+## 🎬 Demo video
+
+<!--
+  HOW TO ADD THE VIDEO (then delete the "coming soon" block below):
+
+  Option 1 - upload to GitHub (plays right inside the README):
+    1. Open README.md on github.com and click the pencil (Edit).
+    2. Drag your .mp4 file (under 100 MB) into the editor, on the empty line under this comment.
+    3. GitHub inserts a link like https://github.com/user-attachments/assets/xxxx. Leave it on its own line.
+    4. Commit. GitHub shows a video player there.
+
+  Option 2 - YouTube (shows a picture that opens the video):
+    Replace VIDEO_ID twice in this line and put it under this comment:
+    <p align="center"><a href="https://www.youtube.com/watch?v=VIDEO_ID"><img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" width="85%" alt="Watch the Krikbuzz Live demo" /></a></p>
+-->
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="720">
+      <br/>
+      <h3>🎬 Demo video coming soon</h3>
+      <sub>A short walkthrough: the live match, the 3D stadium player, commentary in 3 languages,<br/>predictions, chat, "Ask the match", and a fan reconnecting without missing a ball.</sub>
+      <br/><br/>
+      <a href="https://krikbuzz-xbhj.onrender.com/"><img src="https://img.shields.io/badge/Until_then-Open_the_live_app-1aa35d?style=for-the-badge&logo=render&logoColor=white" alt="Open the live app" /></a>
+      <br/><br/>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 <br/>
 
