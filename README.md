@@ -279,15 +279,6 @@ Every requirement of the brief, checked on the live link (all 13 contract tests 
 | Innings summary | Same | Same fact and guard rules as Ask the match |
 
 Limits: Gemini 12 calls a minute and 480 a day, Groq 9 a minute and 900 a day. Everything still works with no AI keys at all.
-
-### AI used while building
-
-| Tool | What it was used for |
-|---|---|
-| **Claude Code** (Anthropic's AI coding assistant, in VS Code) | Writing and refactoring code to my specifications; debugging (for example the end-of-match celebration, the break after a server restart, keeping every gap under 3 s); writing unit and contract tests; running load tests; README, ARCHITECTURE.md, diagrams and the PDF documentation; screenshots |
-
-I chose the features, the design and the trade-offs, reviewed and tested the changes, deployed the app, and can explain every part of it. All AI-written code was checked with the type checker, 21 unit tests, 13 contract tests (locally and on the live link) and load tests.
-
 ---
 
 ## 🏗️ How it fits together
