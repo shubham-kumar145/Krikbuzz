@@ -279,6 +279,10 @@ Every requirement of the brief, checked on the live link (all 13 contract tests 
 | Innings summary | Same | Same fact and guard rules as Ask the match |
 
 Limits: Gemini 12 calls a minute and 480 a day, Groq 9 a minute and 900 a day. Everything still works with no AI keys at all.
+
+
+I chose the features, the design and the trade-offs, reviewed and tested the changes, deployed the app, and can explain every part of it. All AI-written code was checked with the type checker, 21 unit tests, 13 contract tests (locally and on the live link) and load tests.
+
 ---
 
 ## 🏗️ How it fits together
