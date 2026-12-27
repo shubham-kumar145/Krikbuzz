@@ -68,14 +68,52 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/live-light.png" alt="Live match, light mode" /><p align="center"><b>☀️ Live match</b><br/><sub>Scoreboard, predictor, leaderboard</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/live-dark.png" alt="Live match, dark mode" /><p align="center"><b>🌙 Dark mode</b><br/><sub>One click in the header</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/live-light.png" alt="Live match, light mode" /><p align="center"><b>☀️ Live match</b><br/><sub>Flip scoreboard, win chance, predictor and leaderboard</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/live-dark.png" alt="Live match, dark mode" /><p align="center"><b>🌙 Dark mode</b><br/><sub>The aurora theme, one click in the header</sub></p></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/stadium-dark.png" alt="3D stadium with camera buttons and ball strip" /><p align="center"><b>🏟️ 3D stadium</b><br/><sub>Camera buttons, ball strip, reactions</sub></p></td>
-    <td><img src="docs/screenshots/stadium-light.png" alt="3D stadium, light mode" /><p align="center"><b>🎥 TV camera view</b><br/><sub>Score strip like a broadcast</sub></p></td>
+    <td><img src="docs/screenshots/stadium-light.png" alt="3D stadium with the video-style player" /><p align="center"><b>🏟️ 3D stadium player</b><br/><sub>Seek line with 4s, 6s and wickets · pause · 1x / 2x / 4x · LIVE</sub></p></td>
+    <td><img src="docs/screenshots/settings-menu.png" alt="Stadium settings menu" /><p align="center"><b>⚙️ Stadium settings</b><br/><sub>Night match, stadium sound, instant replays, commentator</sub></p></td>
   </tr>
 </table>
+
+<details>
+<summary><b>🧭 Live Scores, Schedule, Rankings and Series (click to open)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/scores-light.png" alt="Live Scores page" /><p align="center"><b>🔴 Live Scores</b><br/><sub>3 matches live at once, updating every few seconds</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/schedule-light.png" alt="Schedule page" /><p align="center"><b>📅 Schedule</b><br/><sub>Next-up card, filters and fixtures by month</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/rankings-light.png" alt="Rankings page" /><p align="center"><b>🏅 Rankings</b><br/><sub>Top-3 podium for teams, batters, bowlers and all-rounders</sub></p></td>
+    <td><img src="docs/screenshots/series-light.png" alt="Series page" /><p align="center"><b>🏆 Series</b><br/><sub>Season progress, playoff bracket and quick links</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/scores-dark.png" alt="Live Scores, dark" /><p align="center"><b>🌙 Live Scores in dark mode</b><br/><sub>Highlights in the side panel</sub></p></td>
+    <td><img src="docs/screenshots/rankings-dark.png" alt="Rankings, dark" /><p align="center"><b>🌙 Rankings in dark mode</b><br/><sub>Rating bars for every team</sub></p></td>
+  </tr>
+</table>
+</details>
+
+<details>
+<summary><b>📊 Matches, Points, Stats and player pages (click to open)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/matches-light.png" alt="Matches page" /><p align="center"><b>🗂️ Matches</b><br/><sub>Search and filters, grouped into live, coming up and results</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/points-light.png" alt="Points table" /><p align="center"><b>📋 Points table</b><br/><sub>Net run rate and the last five results</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/stats-light.png" alt="Stats page" /><p align="center"><b>📈 Season stats</b><br/><sub>Top run scorer, top wicket taker and more</sub></p></td>
+    <td><img src="docs/screenshots/stats-dark.png" alt="Stats page, dark" /><p align="center"><b>🌙 Stats in dark mode</b><br/><sub>Same cards, dark theme</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/player-light.png" alt="Player profile" /><p align="center"><b>👤 Player profile</b><br/><sub>Personal details and career tables by season</sub></p></td>
+    <td><img src="docs/screenshots/stadium-dark.png" alt="3D stadium, dark" /><p align="center"><b>🎥 Broadcast camera</b><br/><sub>Floodlights, crowd and the TV score strip</sub></p></td>
+  </tr>
+</table>
+</details>
 
 <details>
 <summary><b>🎉 Celebrations and the break between matches (click to open)</b></summary>
@@ -93,21 +131,6 @@
 </details>
 
 <details>
-<summary><b>📊 Stats, matches and player pages (click to open)</b></summary>
-<br/>
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/stats-light.png" alt="Stats page" /><p align="center"><b>🏆 Season stats</b><br/><sub>Top run scorer, top wicket taker and more</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/stats-dark.png" alt="Stats page, dark" /><p align="center"><b>🌙 Stats in dark mode</b></p></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/matches-light.png" alt="Matches page" /><p align="center"><b>📅 Matches</b><br/><sub>Results and fixtures as cards</sub></p></td>
-    <td><img src="docs/screenshots/player-light.png" alt="Player profile" /><p align="center"><b>👤 Player profile</b><br/><sub>Career tables by season</sub></p></td>
-  </tr>
-</table>
-</details>
-
-<details>
 <summary><b>📱 On a phone (click to open)</b></summary>
 <br/>
 <p align="center">
@@ -115,6 +138,7 @@
   &nbsp;&nbsp;&nbsp;
   <img src="docs/screenshots/phone-dark.png" alt="Phone, dark" width="260" />
 </p>
+<p align="center"><sub>Stadium player and bottom navigation on a 390 px wide phone</sub></p>
 </details>
 
 <br/>
@@ -247,30 +271,38 @@ Everything else is in the **[full technical guide](docs/DETAILS.md)**:
 
 ## 👨‍💻 About the developer
 
-<div align="center">
-
-<a href="https://github.com/shubham-kumar145"><img src="https://github.com/shubham-kumar145.png?size=200" width="130" alt="Shubham Kumar" style="border-radius:50%" /></a>
-
-### Shubham Kumar
-
-<sub>🧑‍💻 Full-stack developer &nbsp;•&nbsp; 🏏 Cricket fan &nbsp;•&nbsp; 🎓 Final-year project: <b>Krikbuzz Live</b></sub>
-
-<br/><br/>
-
-<a href="https://github.com/shubham-kumar145"><img src="https://img.shields.io/badge/GitHub-shubham--kumar145-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-
-<br/><br/>
-
 <table>
   <tr>
-    <td align="center">🛠️<br/><b>Built</b><br/><sub>Server, website, 3D stadium,<br/>simulator and AI guard</sub></td>
-    <td align="center">🧰<br/><b>Stack</b><br/><sub>TypeScript · React · Node.js<br/>MongoDB · Redis · three.js</sub></td>
-    <td align="center">💬<br/><b>Say hello</b><br/><sub>Open an issue or<br/>message me on LinkedIn</sub></td>
+    <td width="34%" align="center" valign="top">
+      <br/>
+      <a href="https://github.com/shubham-kumar145"><img src="https://github.com/shubham-kumar145.png?size=360" width="180" alt="Shubham Kumar" /></a>
+      <h3>Shubham Kumar</h3>
+      <sub><b>Full-stack developer</b></sub><br/>
+      <sub>🎓 Final-year project · 🏏 Cricket fan</sub>
+      <br/><br/>
+      <a href="https://github.com/shubham-kumar145"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+      <br/><br/>
+    </td>
+    <td width="66%" valign="top">
+      <br/>
+      <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=1AA35D&vCenter=true&width=460&height=34&lines=Hi%2C+I'm+Shubham+%F0%9F%91%8B;I+built+Krikbuzz+Live+end+to+end;Real-time+apps+%C2%B7+3D+on+the+web+%C2%B7+AI" alt="Hi, I'm Shubham" />
+      <p>I love cricket and I love building things that feel <b>live</b>. Krikbuzz Live is my final-year project: a match centre where every ball is simulated, shown in a 3D stadium and commented on in three languages, the moment it happens.</p>
+      <b>🛠️ What I built</b>
+      <ul>
+        <li>⚡ <b>Real-time server</b>: ball-by-ball simulator, WebSockets, 3 matches live at once</li>
+        <li>🏟️ <b>3D stadium</b>: camera angles, replays, night match, 1x / 2x / 4x playback</li>
+        <li>🤖 <b>AI commentary</b>: English, Hindi and Hinglish, with a safety guard and ready-made lines as backup</li>
+        <li>🎯 <b>Fan features</b>: predictions, leaderboards, chat, private leagues and stats</li>
+      </ul>
+      <b>🧰 Tech stack</b><br/><br/>
+      <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=ts,react,vite,tailwind,nodejs,express,mongodb,redis,threejs&perline=9" alt="TypeScript, React, Vite, Tailwind, Node.js, Express, MongoDB, Redis, three.js" /></a>
+      <br/><br/>
+      <sub>💬 Found a bug or have an idea? <a href="https://github.com/shubham-kumar145/Krikbuzz/issues">Open an issue</a> or message me on LinkedIn.</sub>
+      <br/><br/>
+    </td>
   </tr>
 </table>
-
-</div>
 
 <p align="right"><a href="#top">⬆️ Back to top</a></p>
 

@@ -72,14 +72,52 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/live-light.png" alt="Live match, light mode" /><p align="center"><b>☀️ Live match</b><br/><sub>Scoreboard, predictor, leaderboard</sub></p></td>
-    <td width="50%"><img src="screenshots/live-dark.png" alt="Live match, dark mode" /><p align="center"><b>🌙 Dark mode</b><br/><sub>One click in the header</sub></p></td>
+    <td width="50%"><img src="screenshots/live-light.png" alt="Live match, light mode" /><p align="center"><b>☀️ Live match</b><br/><sub>Flip scoreboard, win chance, predictor and leaderboard</sub></p></td>
+    <td width="50%"><img src="screenshots/live-dark.png" alt="Live match, dark mode" /><p align="center"><b>🌙 Dark mode</b><br/><sub>The aurora theme, one click in the header</sub></p></td>
   </tr>
   <tr>
-    <td><img src="screenshots/stadium-dark.png" alt="3D stadium with camera buttons and ball strip" /><p align="center"><b>🏟️ 3D stadium</b><br/><sub>Camera buttons, ball strip, reactions</sub></p></td>
-    <td><img src="screenshots/stadium-light.png" alt="3D stadium, light mode" /><p align="center"><b>🎥 TV camera view</b><br/><sub>Score strip like a broadcast</sub></p></td>
+    <td><img src="screenshots/stadium-light.png" alt="3D stadium with the video-style player" /><p align="center"><b>🏟️ 3D stadium player</b><br/><sub>Seek line with 4s, 6s and wickets · pause · 1x / 2x / 4x · LIVE</sub></p></td>
+    <td><img src="screenshots/settings-menu.png" alt="Stadium settings menu" /><p align="center"><b>⚙️ Stadium settings</b><br/><sub>Night match, stadium sound, instant replays, commentator</sub></p></td>
   </tr>
 </table>
+
+<details>
+<summary><b>🧭 Live Scores, Schedule, Rankings and Series (click to open)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/scores-light.png" alt="Live Scores page" /><p align="center"><b>🔴 Live Scores</b><br/><sub>3 matches live at once, updating every few seconds</sub></p></td>
+    <td width="50%"><img src="screenshots/schedule-light.png" alt="Schedule page" /><p align="center"><b>📅 Schedule</b><br/><sub>Next-up card, filters and fixtures by month</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/rankings-light.png" alt="Rankings page" /><p align="center"><b>🏅 Rankings</b><br/><sub>Top-3 podium for teams, batters, bowlers and all-rounders</sub></p></td>
+    <td><img src="screenshots/series-light.png" alt="Series page" /><p align="center"><b>🏆 Series</b><br/><sub>Season progress, playoff bracket and quick links</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/scores-dark.png" alt="Live Scores, dark" /><p align="center"><b>🌙 Live Scores in dark mode</b><br/><sub>Highlights in the side panel</sub></p></td>
+    <td><img src="screenshots/rankings-dark.png" alt="Rankings, dark" /><p align="center"><b>🌙 Rankings in dark mode</b><br/><sub>Rating bars for every team</sub></p></td>
+  </tr>
+</table>
+</details>
+
+<details>
+<summary><b>📊 Matches, Points, Stats and player pages (click to open)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/matches-light.png" alt="Matches page" /><p align="center"><b>🗂️ Matches</b><br/><sub>Search and filters, grouped into live, coming up and results</sub></p></td>
+    <td width="50%"><img src="screenshots/points-light.png" alt="Points table" /><p align="center"><b>📋 Points table</b><br/><sub>Net run rate and the last five results</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/stats-light.png" alt="Stats page" /><p align="center"><b>📈 Season stats</b><br/><sub>Top run scorer, top wicket taker and more</sub></p></td>
+    <td><img src="screenshots/stats-dark.png" alt="Stats page, dark" /><p align="center"><b>🌙 Stats in dark mode</b><br/><sub>Same cards, dark theme</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/player-light.png" alt="Player profile" /><p align="center"><b>👤 Player profile</b><br/><sub>Personal details and career tables by season</sub></p></td>
+    <td><img src="screenshots/stadium-dark.png" alt="3D stadium, dark" /><p align="center"><b>🎥 Broadcast camera</b><br/><sub>Floodlights, crowd and the TV score strip</sub></p></td>
+  </tr>
+</table>
+</details>
 
 <details>
 <summary><b>🎉 Celebrations and the break between matches (click to open)</b></summary>
@@ -97,21 +135,6 @@
 </details>
 
 <details>
-<summary><b>📊 Stats, matches and player pages (click to open)</b></summary>
-<br/>
-<table>
-  <tr>
-    <td width="50%"><img src="screenshots/stats-light.png" alt="Stats page" /><p align="center"><b>🏆 Season stats</b><br/><sub>Top run scorer, top wicket taker and more</sub></p></td>
-    <td width="50%"><img src="screenshots/stats-dark.png" alt="Stats page, dark" /><p align="center"><b>🌙 Stats in dark mode</b></p></td>
-  </tr>
-  <tr>
-    <td><img src="screenshots/matches-light.png" alt="Matches page" /><p align="center"><b>📅 Matches</b><br/><sub>Results and fixtures as cards</sub></p></td>
-    <td><img src="screenshots/player-light.png" alt="Player profile" /><p align="center"><b>👤 Player profile</b><br/><sub>Career tables by season</sub></p></td>
-  </tr>
-</table>
-</details>
-
-<details>
 <summary><b>📱 On a phone (click to open)</b></summary>
 <br/>
 <p align="center">
@@ -119,6 +142,7 @@
   &nbsp;&nbsp;&nbsp;
   <img src="screenshots/phone-dark.png" alt="Phone, dark" width="260" />
 </p>
+<p align="center"><sub>Stadium player and bottom navigation on a 390 px wide phone</sub></p>
 </details>
 
 <br/>
