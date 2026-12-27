@@ -6,7 +6,7 @@ import { lineIn, saveSettings, useMedia, useNow, useSettings, type Settings } fr
 import { playSound, speak, wakeSound } from '../lib/sound.ts';
 import { REACTIONS, type MatchState } from '../lib/useMatch.ts';
 import type { Cam, View } from '../stadium/plan.ts';
-import { BREAK, holdAfter, keyMoments, partyOf } from '../../../shared/insights.ts';
+import { breakFor, holdFor, keyMoments, partyOf } from '../../../shared/insights.ts';
 import { Flag, Icon } from '../ui/art.tsx';
 
 export interface GroundRef {
@@ -131,6 +131,8 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
   // ---- Playing balls ----
   const ballsNow = useRef(m.balls);
   ballsNow.current = m.balls;
+  const idNow = useRef('');
+  idNow.current = m.match?.id ?? '';
   const wonBy = useRef<string | null>(null); // the winner, once the match is over
   /** The match is won and the stadium is showing its last ball: the winners celebrate on the field. */
   const cheerWin = useCallback(() => {
@@ -149,11 +151,12 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
   /** Plays a ball. Wickets, fifties, hundreds and big hits stay on screen 1-3 s longer, the same pause the server makes. */
   const show = useCallback((b: Ball, ms: number) => {
     const party = partyOf(ballsNow.current, b);
-    stage.current?.play(b, ms + holdAfter(b, party));
+    const hold = holdFor(idNow.current, b, party);
+    stage.current?.play(b, ms + hold);
     stage.current?.celebrate?.(party);
     shown.current = b.seq;
     cheerWin(); // play() clears the celebration, so start it again if this is the winning ball
-    due.current = Date.now() + (ms + holdAfter(b, party)) / rate.current;
+    due.current = Date.now() + (ms + hold) / rate.current;
     setTrack(b.wicket?.kind === 'lbw' ? b.seq : null);
     const text = b.wicket
       ? 'OUT!'
@@ -318,7 +321,7 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
           show(b, L.interval || REPLAY_MS);
           // Instant replay: once the moment has played, watch it again from another camera, then catch up.
           if (L.replays && (b.wicket || b.batRuns === 6) && !off.current) {
-            const wait = (L.interval || REPLAY_MS) + holdAfter(b, partyOf(ballsNow.current, b)) - 400;
+            const wait = (L.interval || REPLAY_MS) + holdFor(idNow.current, b, partyOf(ballsNow.current, b)) - 400;
             clearTimeout(timer.current);
             timer.current = window.setTimeout(() => {
               // No replay of the winning ball: the winners' celebration and the break are on screen.
@@ -487,7 +490,12 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
             )}
             {inn && ready && !(won && m.match!.nextAt) && <ScoreBug card={card} dim={!atLive} />}
             {won && m.match!.nextAt && !replaying && (
-              <Break result={m.match!.result ?? ''} winner={won} nextAt={m.match!.nextAt} />
+              <Break
+                result={m.match!.result ?? ''}
+                winner={won}
+                nextAt={m.match!.nextAt}
+                rest={breakFor(m.match!.id).rest}
+              />
             )}
           </div>
         )}
@@ -1036,11 +1044,11 @@ const ADS = [
   { icon: '📊', head: 'Who leads the season?', text: 'Top run scorers, wicket takers and more on the Stats page.' },
   { icon: '🔊', head: 'Listen in', text: 'Turn on Read aloud and hear every ball while you work.' },
 ];
-/** After the result: the winners celebrate for 10 s, then a 20 s break with a countdown to the next match. */
-function Break({ result, winner, nextAt }: { result: string; winner: string; nextAt: number }) {
+/** After the result: the winners celebrate for 10 s, then (not on the main match) a 20 s break with a countdown to the next match. */
+function Break({ result, winner, nextAt, rest }: { result: string; winner: string; nextAt: number; rest: number }) {
   const now = useNow(500),
     left = Math.max(0, Math.ceil((nextAt - now) / 1000)),
-    resting = now >= nextAt - BREAK.rest,
+    resting = rest > 0 && now >= nextAt - rest,
     t = team(winner),
     ad = ADS[Math.floor(now / 5000) % ADS.length];
   if (!resting)

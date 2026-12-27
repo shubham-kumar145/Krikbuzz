@@ -4,6 +4,7 @@ import { byCode } from '../src/ai/ask.ts';
 import { buildFacts } from '../src/ai/facts.ts';
 import { fillFacts, lineIsSafe } from '../src/ai/guard.ts';
 import { hasBadWord } from '../src/ai/moderate.ts';
+import { codeLine } from '../src/lines.ts';
 import { checkPassword, decrypt, encrypt, hashPassword, lookup } from '../src/crypto.ts';
 import { playMatch } from '../src/engine.ts';
 import { tableOf } from '../src/season.ts';
@@ -294,6 +295,22 @@ test('AI commentary with a made-up number, name or event is thrown away', () => 
     assert.ok(!lineIsSafe(bad, four, false), bad);
   assert.ok(!lineIsSafe('{striker} ने ५० रन पूरे किए, चौका', four, true));
   assert.ok(!lineIsSafe('{striker} drives to the boundary', ball(), false));
+});
+test('commentary is short enough to read out before the next ball', () => {
+  const four = ball({ batRuns: 4, runs: 4 });
+  assert.ok(
+    !lineIsSafe(
+      'FOUR! {striker} times it beautifully through {region} and the crowd loves every bit of it',
+      four,
+      false,
+    ),
+  );
+  // every ready-made line, with real names filled in, stays at 8 words or fewer in all three languages
+  const rng = seeded('short');
+  for (const b of game('short-lines').balls) {
+    const l = codeLine(b, rng);
+    for (const t of [l.en, l.hi, l.hg!]) assert.ok(t.split(/\s+/).length <= 8, t);
+  }
 });
 test('AI answers can use only real facts, never their own numbers', () => {
   const f = new Map([

@@ -16,7 +16,7 @@ Rules:
 - Never write a digit or a number word. Never write a player's name. Use these places and our code will fill them: {striker}, {bowler}, {region}, and {fielder} only if the ball has a fielder.
 - Every line must contain {striker} or {bowler}.
 - If the result is four, say "four" (Hindi: चौका). If six, say "six" (छक्का). If a wicket, say "out" (आउट) and how. In Hinglish use the English cricket words (four, six, out, wide, no-ball). Never use those words for other balls.
-- Under 20 words per line. Make the lines different from each other.
+- Very short: 3 to 6 words per line, like a quick TV call ("FOUR! Lovely drive, {striker}."). The next ball comes in 2 seconds. Make the lines different from each other.
 Reply with JSON only: {"lines":[{"i":0,"en":"...","hi":"...","hg":"..."}]}`;
 
 export async function writeLines(over: Ball[], isSent: (seq: number) => boolean) {

@@ -8,7 +8,7 @@ import { dropBefore, fansOf } from './hub.ts';
 import { settle } from './predictions.ts';
 import { clearChat } from './chat.ts';
 import { pushAlert, pushWicket } from './push.ts';
-import { BREAK, holdAfter, momentsOf, partyOf, type Records } from '../../shared/insights.ts';
+import { BREAK, holdFor, MAIN, momentsOf, partyOf, type Records } from '../../shared/insights.ts';
 import { isAlways, team } from '../../shared/teams.ts';
 import {
   addBall,
@@ -52,6 +52,7 @@ export class Runner {
   private plan: Ball[] = [];
   private closeSent = -1;
   private hold = 0;
+  private ballAt = 0; // when the last ball went out
   private force: Force | undefined;
   private oneMore = false;
   private timer?: NodeJS.Timeout;
@@ -86,7 +87,6 @@ export class Runner {
   }
 
   private async step() {
-    const t0 = Date.now();
     try {
       if (!(await this.keepLock())) return this.next(1000);
       if (this.m.paused && !this.force && !this.oneMore) {
@@ -101,7 +101,10 @@ export class Runner {
       if (this.m.status === 'completed') return void (await this.stopQuietly());
       // After the last ball of a demo match: wait for the celebration and the break. Otherwise: the usual gap, plus time to celebrate.
       if (this.card.done && this.m.nextAt) return this.next(this.m.nextAt - Date.now());
-      this.next(this.m.interval + this.hold - (Date.now() - t0));
+      // Time the next ball from when this one went out. The next step has work to do before its ball
+      // (the lock, and at a new over the prediction lock in the database), so it starts a little early.
+      const newOver = !this.plan.length || this.plan[0].over !== this.m.now.over;
+      this.next(this.m.interval + this.hold - (Date.now() - this.ballAt) - (newOver ? 400 : 100));
     } catch (e) {
       console.error(`[match ${this.id}]`, (e as Error).message);
       this.leader = false; // read everything again from the database before the next ball
@@ -171,8 +174,9 @@ export class Runner {
       if (now.done || now.overs.at(-1)!.legal === 6) break;
     }
     this.plan = list;
-    // AI writes only when someone is watching, so the free quota is not wasted at night.
-    if (fansOf(this.id) > 0)
+    // AI writes only for the main match, and only when someone is watching, so the free quota lasts.
+    // The other matches use the ready-made lines.
+    if (this.id === MAIN.id && fansOf(this.id) > 0)
       writeLines(list.slice(), (s) => s <= this.m.lastSeq).catch((e) => console.error('[commentary]', e.message));
   }
 
@@ -181,7 +185,7 @@ export class Runner {
     if (this.force) {
       this.plan = [bowl(this.card, this.setup(), this.m.lastSeq + 1, Math.random, this.force)];
       this.force = undefined;
-      writeLines(this.plan.slice(), (s) => s <= this.m.lastSeq).catch(() => {});
+      if (this.id === MAIN.id) writeLines(this.plan.slice(), (s) => s <= this.m.lastSeq).catch(() => {});
     }
     if (!this.plan.length) this.planOver();
     const b = this.plan.shift()!;
@@ -191,6 +195,7 @@ export class Runner {
       await matches.updateOne({ _id: this.id }, { $set: { now: this.m.now } });
     }
     b.at = Date.now();
+    this.ballAt = b.at;
     try {
       await balls.insertOne({ ...b });
     } catch (e) {
@@ -199,7 +204,7 @@ export class Runner {
       throw e;
     }
     publish('ball', b);
-    this.hold = holdAfter(b, partyOf(this.played, b));
+    this.hold = holdFor(this.id, b, partyOf(this.played, b));
     this.m.lastSeq = b.seq;
     addBall(this.card, b);
     this.played.push(b);
@@ -264,7 +269,11 @@ export class Runner {
     const r = resultOf(this.card)!;
     const end = { result: r.text, winner: r.winner, star: starOf(this.card) };
     if (isAlways(this.id))
-      await this.set({ ...end, nextAt: Date.now() + this.hold + BREAK.celebrate + BREAK.rest }); // stays live; the next match starts after the break
+      await this.set({
+        ...end,
+        // stays live; the next match starts after the break. The main match: 10 s in all, so the tests never wait long.
+        nextAt: Date.now() + (this.id === MAIN.id ? MAIN.gap : this.hold + BREAK.celebrate + BREAK.rest),
+      });
     else await this.set({ ...end, status: 'completed', card: this.card });
     clearChat(this.id).catch((e) => console.error('[chat]', e.message)); // chat is only for the match being played
   }

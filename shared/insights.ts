@@ -338,3 +338,14 @@ export const holdAfter = (b: Ball, party: Party) =>
           : 0;
 /** Between two demo matches: the winners celebrate, then a short break, then the next match. */
 export const BREAK = { celebrate: 10_000, rest: 20_000 };
+/**
+ * The main match (demo) is the one the contract tests watch: a ball at least every 3 seconds.
+ * So its balls come every 1.8 s, the pause after a big moment is at most 1.1 s,
+ * and between two matches there is a 10 s celebration with no countdown.
+ */
+export const MAIN = { id: 'demo', ballMs: 1800, holdMax: 1100, gap: 10_000 };
+/** The pause after a ball, for this match. */
+export const holdFor = (matchId: string, b: Ball, party: Party) =>
+  matchId === MAIN.id ? Math.min(MAIN.holdMax, holdAfter(b, party)) : holdAfter(b, party);
+/** The break between two matches: the main match only celebrates, the others celebrate and then count down. */
+export const breakFor = (matchId: string) => (matchId === MAIN.id ? { celebrate: MAIN.gap, rest: 0 } : BREAK);

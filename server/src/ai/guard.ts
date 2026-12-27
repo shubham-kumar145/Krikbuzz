@@ -27,7 +27,9 @@ const without = (text: string) => text.replace(/\{\{?[^{}]*\}?\}/g, ' ');
 
 /** Checks one AI commentary line against its ball. Returns true only when nothing in it can be wrong. */
 export function lineIsSafe(text: unknown, b: Ball, hindi: boolean): text is string {
-  if (typeof text !== 'string' || text.length < 8 || text.length > 170) return false;
+  if (typeof text !== 'string' || text.length < 8 || text.length > 80) return false;
+  // Short enough to read out before the next ball (balls can come every 1.8 s).
+  if (text.trim().split(/\s+/).length > 8) return false;
   const places = [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
   const allowed = ['striker', 'bowler', 'region', ...(b.wicket?.fielder ? ['fielder'] : [])];
   if (!places.some((p) => p === 'striker' || p === 'bowler') || places.some((p) => !allowed.includes(p))) return false;

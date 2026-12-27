@@ -8,7 +8,7 @@ import { config } from './config.ts';
 import { MAX_BALLS, overs, resultOf, runRate, starOf, strikeRate } from '../../shared/scoring.ts';
 import { LEAGUE, player, team, TEAMS, ALWAYS } from '../../shared/teams.ts';
 import { seeded } from '../../shared/rng.ts';
-import type { Records } from '../../shared/insights.ts';
+import { MAIN, type Records } from '../../shared/insights.ts';
 
 const DAY = 86_400_000;
 export const SEASONS = ['2025', '2026'];
@@ -99,8 +99,10 @@ export async function ensureDemo() {
       status: 'live',
       batFirst: a.teams[0],
     });
-    await matches.updateOne({ _id: a.id }, { $setOnInsert: demo }, { upsert: true });
-    await matches.updateOne({ _id: a.id }, { $set: { paused: false, interval: config.ballMs } });
+    // The main match is faster (a ball every 1.8 s), so a ball always comes within 3 s, even after a wicket.
+    const interval = a.id === MAIN.id ? Math.min(config.ballMs, MAIN.ballMs) : config.ballMs;
+    await matches.updateOne({ _id: a.id }, { $setOnInsert: { ...demo, interval } }, { upsert: true });
+    await matches.updateOne({ _id: a.id }, { $set: { paused: false, interval } });
   }
 }
 

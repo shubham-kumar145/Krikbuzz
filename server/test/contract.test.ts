@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import WebSocket from 'ws';
-import { holdAfter } from '../../shared/insights.ts'; // a ball that brings up a fifty is held longer: allow it on any scoring ball
+import { MAIN } from '../../shared/insights.ts';
 
 const URL_ = (process.env.URL || `http://localhost:${process.env.PORT || 4000}`).replace(/\/$/, '');
 const id = Math.random().toString(36).slice(2, 8);
@@ -90,17 +90,15 @@ test('matches and balls: demo is live, and since returns every later ball in ord
   assert.equal((await api('GET', '/api/matches/nope/balls')).status, 404);
   assert.equal((await api('GET', '/api/matches/demo/balls?since=abc')).status, 400);
 });
-test('live balls arrive at least every 3 seconds (plus the pause after a big moment), and within 1 second of being made', async () => {
+test('live balls arrive at least every 3 seconds (10 s between two matches), and within 1 second of being made', async () => {
   const w = watch();
   await until(() => w.balls().length >= 4);
   w.close();
   const b = w.balls();
   b.slice(1).forEach((x, i) => {
     assert.equal(x.seq, b[i].seq + 1);
-    assert.ok(
-      x.at - b[i].at <= 3050 + Math.max(holdAfter(b[i], null), b[i].batRuns ? holdAfter(b[i], 'fifty') : 0),
-      `gap ${x.at - b[i].at} ms`,
-    );
+    const newMatch = x.loop !== b[i].loop;
+    assert.ok(x.at - b[i].at <= (newMatch ? MAIN.gap + 1000 : 3000), `gap ${x.at - b[i].at} ms`);
   });
   if (URL_.includes('localhost')) b.forEach((x) => assert.ok(x.got - x.at < 1000, `delay ${x.got - x.at} ms`));
 });
