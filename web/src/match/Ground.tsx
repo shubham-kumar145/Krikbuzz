@@ -131,6 +131,13 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
   // ---- Playing balls ----
   const ballsNow = useRef(m.balls);
   ballsNow.current = m.balls;
+  const wonBy = useRef<string | null>(null); // the winner, once the match is over
+  /** The match is won and the stadium is showing its last ball: the winners celebrate on the field. */
+  const cheerWin = useCallback(() => {
+    const w = wonBy.current,
+      last = ballsNow.current.at(-1);
+    if (w && last && shown.current === last.seq) stage.current?.victory?.(w === last.batting ? 'batting' : 'bowling');
+  }, []);
   const queue = useRef<Ball[]>([]); // balls waiting to be shown (a replay or highlights)
   const follow = useRef(false); // after the queue, keep playing the next balls until we reach the live one
   const rush = useRef(false); // catching up after an instant replay: at least 2x
@@ -145,6 +152,7 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
     stage.current?.play(b, ms + holdAfter(b, party));
     stage.current?.celebrate?.(party);
     shown.current = b.seq;
+    cheerWin(); // play() clears the celebration, so start it again if this is the winning ball
     due.current = Date.now() + (ms + holdAfter(b, party)) / rate.current;
     setTrack(b.wicket?.kind === 'lbw' ? b.seq : null);
     const text = b.wicket
@@ -313,7 +321,8 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
             const wait = (L.interval || REPLAY_MS) + holdAfter(b, partyOf(ballsNow.current, b)) - 400;
             clearTimeout(timer.current);
             timer.current = window.setTimeout(() => {
-              if (busy.current) return;
+              // No replay of the winning ball: the winners' celebration and the break are on screen.
+              if (busy.current || wonBy.current) return;
               instant.current = b.seq;
               queue.current = [b];
               follow.current = true;
@@ -348,9 +357,10 @@ export const Ground = forwardRef<GroundRef, { m: MatchState }>(function Ground({
   // The match is won: the winners celebrate on the field. The server waits for it, then a break, then the next match.
   const won = live ? m.match!.winner : null,
     lastBall = m.balls.at(-1);
+  wonBy.current = won;
   useEffect(() => {
-    if (won && lastBall && ready) stage.current?.victory?.(won === lastBall.batting ? 'batting' : 'bowling');
-  }, [won, ready, lastBall?.seq]);
+    if (won && ready) cheerWin(); // if the last ball is still on its way, show() starts it once it is drawn
+  }, [won, ready, lastBall?.seq, cheerWin]);
   const reels = (() => {
     const l = m.balls;
     return (

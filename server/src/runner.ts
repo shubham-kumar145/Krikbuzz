@@ -93,6 +93,9 @@ export class Runner {
         if (Date.now() - this.pausedAt > AUTO_RESUME_MS && isAlways(this.id)) await this.set({ paused: false });
         else return this.next(500);
       }
+      // Still in the celebration or the break (also right after a restart, or when another server takes over): wait for it.
+      if (this.card.done && this.m.nextAt && Date.now() < this.m.nextAt && !this.force)
+        return this.next(this.m.nextAt - Date.now());
       this.oneMore = false;
       await this.playBall();
       if (this.m.status === 'completed') return void (await this.stopQuietly());
