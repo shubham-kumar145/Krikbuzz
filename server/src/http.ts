@@ -1,6 +1,12 @@
 import type { z } from 'zod';
 export class HttpError extends Error {
-  constructor(public status: number, message: string, public code = 'ERROR') { super(message); }
+  constructor(
+    public status: number,
+    message: string,
+    public code = 'ERROR',
+  ) {
+    super(message);
+  }
 }
 /** Checks what the user sent. Bad input becomes a clear 400 error. */
 export function parse<T extends z.ZodType>(schema: T, data: unknown): z.infer<T> {

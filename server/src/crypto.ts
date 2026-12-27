@@ -1,5 +1,13 @@
 // Passwords are hashed (can't be turned back). Emails and push keys are encrypted (can be read only with DATA_KEY).
-import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHmac,
+  hkdfSync,
+  randomBytes,
+  scrypt,
+  timingSafeEqual,
+} from 'node:crypto';
 import { promisify } from 'node:util';
 import { config } from './config.ts';
 
@@ -19,7 +27,8 @@ export async function checkPassword(password: string, saved: string): Promise<bo
 }
 
 const derive = (use: string) => Buffer.from(hkdfSync('sha256', config.dataKey, 'krikbuzz-live', use, 32));
-const encKey = derive('encrypt'), findKey = derive('lookup');
+const encKey = derive('encrypt'),
+  findKey = derive('lookup');
 
 /** AES-256-GCM. Every call uses a new random IV, so the same text never looks the same twice. */
 export function encrypt(text: string): string {

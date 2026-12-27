@@ -25,4 +25,4 @@ export function pick<T extends string>(rng: Rng, weights: Record<T, number>): T 
   for (const [k, w] of entries) if ((x -= w) < 0) return k;
   return entries.at(-1)![0];
 }
-export const choose = <T,>(rng: Rng, list: readonly T[]): T => list[Math.floor(rng() * list.length)];
+export const choose = <T>(rng: Rng, list: readonly T[]): T => list[Math.floor(rng() * list.length)];
