@@ -1304,7 +1304,7 @@ The image is built in two stages: build and prune dev packages, then a small `no
 
 If you like this project, please give it a ⭐ on GitHub. It really helps!
 
-<sub>Built with ❤️ and 🏏 as a final-year project by <b>Shubham Kumar</b>, with the help of AI (Claude).<br/>All teams, players and matches are fictional.</sub>
+<sub>Built with ❤️ and 🏏 as a final-year project by <b>Shubham Kumar</b>.<br/>All teams, players and matches are fictional.</sub>
 
 <br/><br/>
 

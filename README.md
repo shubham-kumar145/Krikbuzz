@@ -314,7 +314,7 @@ Everything else is in the **[full technical guide](docs/DETAILS.md)**:
 
 If you like this project, please give it a ⭐ on GitHub. It really helps!
 
-<sub>Built with ❤️ and 🏏 as a final-year project by <b>Shubham Kumar</b>, with the help of AI (Claude).<br/>All teams, players and matches are fictional.</sub>
+<sub>Built with ❤️ and 🏏 as a final-year project by <b>Shubham Kumar</b>.<br/>All teams, players and matches are fictional.</sub>
 
 <br/><br/>
 
