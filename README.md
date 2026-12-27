@@ -25,7 +25,7 @@
 <img src="https://img.shields.io/badge/MongoDB-Atlas-47a248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
 <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Groq-8e44ad?style=flat-square&logo=googlegemini&logoColor=white" alt="AI" />
 <img src="https://img.shields.io/badge/tests-33%20passing-2ea44f?style=flat-square&logo=checkmarx&logoColor=white" alt="Tests" />
-<img src="https://img.shields.io/badge/UI-English%20%7C%20Hindi-e8590c?style=flat-square" alt="English and Hindi" />
+<img src="https://img.shields.io/badge/Commentary-English%20%7C%20Hindi%20%7C%20Hinglish-e8590c?style=flat-square" alt="English, Hindi and Hinglish" />
 <img src="https://img.shields.io/badge/theme-%E2%98%80%EF%B8%8F%20light%20%7C%20%F0%9F%8C%99%20dark-11884a?style=flat-square" alt="Light and dark" />
 
 </div>
@@ -53,7 +53,7 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="16%"><h2>🏏<br/>2.6 s</h2><sub>between balls</sub></td>
+    <td align="center" width="16%"><h2>🏏<br/>1.8 s</h2><sub>between balls (never over 3 s)</sub></td>
     <td align="center" width="16%"><h2>👥<br/>1,000</h2><sub>fans, 0 balls missed</sub></td>
     <td align="center" width="16%"><h2>⚡<br/>6 ms</h2><sub>usual delay</sub></td>
     <td align="center" width="16%"><h2>🏆<br/>8 · 88</h2><sub>teams · players</sub></td>
@@ -202,12 +202,91 @@ https://github.com/user-attachments/assets/c09750b5-dcfc-4b0c-ad4a-93a151274cb8
 git clone https://github.com/shubham-kumar145/Krikbuzz.git
 cd Krikbuzz
 npm install
-npm run setup        # makes .env with secrets; then set MONGO_URL in it
-npm run dev          # open http://localhost:5173
+npm run setup        # copies .env.example to .env and fills in random secrets
+                     # then open .env and set MONGO_URL (and AI keys if you have them)
+npm run dev          # website http://localhost:5173 · API http://localhost:4000
 ```
+
+**Settings:** every setting is listed and explained in **[`.env.example`](.env.example)** (database, secrets, admin login, AI keys, Redis, Google sign-in, ball speed). `npm run setup` turns it into your `.env`, which is never committed.
+
+| Command | What it does |
+|---|---|
+| `npm test` | 21 unit tests (no database needed) |
+| `npm run test:contract` | 13 tests against a running server (`URL=https://… npm run test:contract` for the live link) |
+| `npm run load -- <url> 50 30` | 50 WebSocket fans for 30 s: missing balls, order, delay |
+| `npm run build` · `npm start` | Production build and server |
 
 > [!TIP]
 > No AI keys? No problem. The site works fully without them: commentary uses ready-made lines and "Ask the match" answers with code.
+
+---
+
+<a id="test-logins"></a>
+
+## 🔑 Test logins
+
+Use these on the **[live app](https://krikbuzz-xbhj.onrender.com/)** (or sign up with any email in a few seconds):
+
+| Role | Email | Password | Try this |
+|---|---|---|---|
+| Fan | `judge1@krikbuzz.live` | `Krikbuzz@2026` | Predict the next over, chat, vote, ask the match |
+| Fan | `judge2@krikbuzz.live` | `Krikbuzz@2026` | Open in a second window to see chat and the leaderboard update live |
+| Admin | given privately with the submission | | `POST /api/matches/demo/simulate`, pause, speed, force a wicket or six |
+
+> [!NOTE]
+> The admin password is not published here, because anyone with it could pause or steer the public demo match. A fan who calls `/simulate` gets **403**; without a token it is **401**.
+
+---
+
+<a id="feature-status"></a>
+
+## ✅ Feature status
+
+Every requirement of the brief, checked on the live link (all 13 contract tests pass there).
+
+| ID | Requirement | Status | How it is done |
+|---|---|---|---|
+| M1 | Auth and roles | ✅ Done | Sign up / log in return `{ token, user }`; scrypt password hashes, JWT Bearer tokens; the role (`fan` / `admin`) is read from the database on every request, never from the browser |
+| M2 | Live feed and scoreboard | ✅ Done | Every ball saved with an increasing `seq` (unique index); runs, wickets, overs (legal balls only) and run rate rebuilt from the balls by one shared function |
+| M3 | Realtime and reconnect | ✅ Done | WebSocket fan-out to every fan in under 1 s; `/ws?matchId=&since=` replays every missed ball in order before live ones, with no repeats |
+| M4 | Predictions and leaderboard | ✅ Done | Buckets `0-5` / `6-10` / `11+`; locked when the over starts (lock saved before its first ball); one per fan per over (unique index); 10 / 3 / 0 points; live leaderboard |
+| M5 | Fan chat | ✅ Done | Realtime per match; 5 messages per 10 s (then 429); word filter plus AI moderation, blocked messages get **422** |
+| M6a | AI commentary for every ball | ✅ Done | Written from the ball data only, a whole over per AI call, never blocks the feed. Every ball always has a line: if the AI is late or the free quota is used up, a ready-made line (English, Hindi, Hinglish) is sent instead |
+| M6b | Ask the match | ✅ Done | Answers from stored balls only; the AI writes no numbers or names (code fills them in); answers come with proof; unanswerable questions are refused |
+| M7 | Product quality | ✅ Done | Mobile-first (tested down to 280 px), loading / empty / error states, keyboard focus, labelled controls and live regions for screen readers |
+| G1 | 2 instances with Redis | ✅ Done | Redis pub/sub between servers; one server holds a lock and bowls, all servers send. Tested with 400 fans on 2 servers: 0 missing, 0 late |
+| G2 | AI innings summary | ✅ Done | 3-sentence summary and 3 highlights when an innings ends; each highlight can be replayed in the stadium |
+| Bonus | Push notifications for wickets | ✅ Done | Web push (VAPID) for wickets, fifties, hundreds, records, close finishes |
+| Bonus | Offline PWA scorecard | ✅ Done | Service worker and manifest; the last score and scorecard stay on screen offline |
+| Bonus | Voice "Ask the match" | ✅ Done | Speak your question (Web Speech API, Chrome and Edge) |
+| Extra | Beyond the brief | ✅ Done | 3D stadium with 5 cameras and a video-style player, 3 always-live matches, a full league with stats, rankings and player pages, light and dark themes |
+
+**Always-live demo:** match id `demo`, a ball every 1.8 s, never more than 3 s apart (measured on the live link: longest gap 2.8 s), 10 s between matches, looping forever.
+
+---
+
+<a id="ai-usage"></a>
+
+## 🤖 AI usage log
+
+### AI inside the app
+
+| Feature | Model | Guardrail |
+|---|---|---|
+| Ball commentary | Gemini `gemini-3.5-flash-lite`, Groq `openai/gpt-oss-20b` as backup | Ball data only; no digits, number words or names; "four", "six", "out" only when they happened; max 8 words; otherwise the ready-made line stays |
+| Ask the match | Same | Code counts the facts first; the AI writes `{{fact}}` places; the guard drops any number, name or unknown fact; code fills in values; proof shown |
+| Chat moderation | Same | Word filter first, AI second; blocked messages are never saved |
+| Innings summary | Same | Same fact and guard rules as Ask the match |
+
+Limits: Gemini 12 calls a minute and 480 a day, Groq 9 a minute and 900 a day. Everything still works with no AI keys at all.
+
+### AI used while building
+
+| Tool | What it was used for |
+|---|---|
+| **Claude Code** (Anthropic's AI coding assistant, in VS Code) | Writing and refactoring code to my specifications; debugging (for example the end-of-match celebration, the break after a server restart, keeping every gap under 3 s); writing unit and contract tests; running load tests; README, ARCHITECTURE.md, diagrams and the PDF documentation; screenshots |
+
+I chose the features, the design and the trade-offs, reviewed and tested the changes, deployed the app, and can explain every part of it. All AI-written code was checked with the type checker, 21 unit tests, 13 contract tests (locally and on the live link) and load tests.
 
 ---
 
@@ -260,7 +339,7 @@ flowchart LR
 
 ## 📚 Full documentation
 
-Everything else is in the **[full technical guide](docs/DETAILS.md)**:
+Design notes, the data model and the trade-offs are in **[ARCHITECTURE.md](ARCHITECTURE.md)**. Everything else is in the **[full technical guide](docs/DETAILS.md)** and the **[PDF documentation](docs/Krikbuzz-Live-Documentation.pdf)**:
 
 | Topic | Topic | Topic |
 |---|---|---|
